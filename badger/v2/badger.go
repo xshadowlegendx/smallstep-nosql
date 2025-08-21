@@ -44,6 +44,9 @@ func (db *DB) Open(dir string, opt ...database.Option) (err error) {
 		return badger.ErrInvalidLoadingMode
 	}
 
+	// Set ReadOnly mode
+	bo.ReadOnly = opts.BadgerIsOpenInReadOnlyMode
+
 	db.db, err = badger.Open(bo)
 	return errors.Wrap(err, "error opening Badger database")
 }
