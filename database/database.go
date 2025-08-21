@@ -28,9 +28,10 @@ func IsErrOpNotSupported(err error) bool {
 
 // Options are configuration options for the database.
 type Options struct {
-	Database              string
-	ValueDir              string
-	BadgerFileLoadingMode string
+	Database                   string
+	ValueDir                   string
+	BadgerFileLoadingMode      string
+	BadgerIsOpenInReadOnlyMode bool
 }
 
 // Option is the modifier type over Options.
@@ -57,6 +58,15 @@ func WithDatabase(db string) Option {
 func WithBadgerFileLoadingMode(mode string) Option {
 	return func(o *Options) error {
 		o.BadgerFileLoadingMode = mode
+		return nil
+	}
+}
+
+// WithBadgerReadOnlyMode is a modifier that sets the BadgerIsOpenInReadOnlyMode
+// of Badger db.
+func WithBadgerReadOnlyMode(isReadOnly bool) Option {
+	return func(o *Options) error {
+		o.BadgerIsOpenInReadOnlyMode = isReadOnly
 		return nil
 	}
 }
